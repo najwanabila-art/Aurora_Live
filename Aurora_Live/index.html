@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <!-- Font & CSS -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Sora:wght@600;800&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="css/style.css" />
+        <title>Aurora Live | Tiket Konser</title>
+    </head>
+    <body data-page="home">
+        <!-- Header & navigasi -->
+        <header class="top">
+            <div class="wrap" id="nav"></div>
+        </header>
+        <!-- Konten utama -->
+        <main>
+            <section class="hero">
+                <i class="beam"></i>
+                <i class="beam"></i>
+                <i class="beam"></i>
+                <div class="wrap">
+                    <h1>
+                        Pilih kursimu,
+                        <span>rasakan cahayanya.</span>
+                    </h1>
+                    <p>
+                        Lihat posisi kursi di denah venue sebelum membayar, lalu masuk dengan satu
+                        kode QR.
+                    </p>
+                    <a class="btn" href="#konser">Jelajah konser</a>
+                </div>
+            </section>
+            <section class="wrap" id="konser" aria-labelledby="t">
+                <h2 id="t">
+                    Konser populer
+                    <span class="mut" id="count"></span>
+                </h2>
+                <div class="filters">
+                    <input
+                        id="q"
+                        type="search"
+                        placeholder="Cari artis, konser, atau venue"
+                        aria-label="Cari konser"
+                    />
+                    <select id="genre" aria-label="Genre">
+                        <option value="">Semua genre</option>
+                    </select>
+                    <select id="city" aria-label="Kota">
+                        <option value="">Semua kota</option>
+                    </select>
+                </div>
+                <div class="grid" id="list"></div>
+            </section>
+        </main>
+        <!-- Footer -->
+        <footer><div class="wrap">Aurora Live · Pilih kursimu, rasakan cahayanya.</div></footer>
+        <!-- JavaScript: jQuery, data, fungsi bantu, logika halaman -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script src="js/data.js"></script>
+        <script src="js/utils.js"></script>
+        <script src="js/pages/home.js"></script>
+        <script src="js/main.js"></script>
+    </body>
+</html>

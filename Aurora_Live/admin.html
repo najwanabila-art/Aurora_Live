@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <!-- Font & CSS -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Sora:wght@600;800&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="css/style.css" />
+        <title>Panel Admin | Aurora Live</title>
+    </head>
+    <body data-page="admin">
+        <!-- Header & navigasi -->
+        <header class="top"><div class="wrap" id="nav"></div></header>
+        <!-- Konten utama -->
+        <main class="wrap">
+            <!-- Dashboard admin -->
+            <section id="app" hidden aria-labelledby="at">
+                <div class="bar">
+                    <h1 id="at">Panel Admin</h1>
+                    <div class="bar-btn">
+                        <button class="btn" id="addBtn">+ Tambah konser</button>
+                        <button class="btn ghost" id="resetBtn">Reset data</button>
+                        <button class="btn ghost" id="logout">Keluar admin</button>
+                    </div>
+                </div>
+                <div class="stats">
+                    <div class="stat">
+                        <b id="sConcert">0</b>
+                        <span>Konser</span>
+                    </div>
+                    <div class="stat">
+                        <b id="sTicket">0</b>
+                        <span>Tiket terjual</span>
+                    </div>
+                    <div class="stat">
+                        <b id="sRevenue">Rp0</b>
+                        <span>Pendapatan</span>
+                    </div>
+                </div>
+                <input
+                    id="search"
+                    type="search"
+                    placeholder="Cari judul, artis, kota, atau genre"
+                    aria-label="Cari konser"
+                    style="width: 100%; margin-bottom: 16px"
+                />
+                <div class="tablewrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Poster</th>
+                                <th>Konser</th>
+                                <th>Genre</th>
+                                <th>Kota &amp; tanggal</th>
+                                <th>Harga mulai</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rows"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+        <!-- Form tambah / edit konser -->
+        <dialog id="dlg" aria-labelledby="dtitle">
+            <form id="cform" novalidate>
+                <h2 id="dtitle">Tambah konser</h2>
+                <input type="hidden" name="cid" />
+                <input type="hidden" name="imgData" />
+                <div class="fgrid">
+                    <div class="full">
+                        <label for="f1">Judul konser</label>
+                        <input id="f1" name="title" />
+                        <span class="err"></span>
+                    </div>
+                    <div>
+                        <label for="f2">Artis</label>
+                        <input id="f2" name="artist" />
+                        <span class="err"></span>
+                    </div>
+                    <div>
+                        <label for="f3">Genre</label>
+                        <input
+                            id="f3"
+                            name="genre"
+                            list="genres"
+                            placeholder="mis. Pop, Kpop, Rock"
+                        />
+                        <span class="err"></span>
+                    </div>
+                    <div>
+                        <label for="f4">Kota</label>
+                        <input id="f4" name="city" />
+                        <span class="err"></span>
+                    </div>
+                    <div>
+                        <label for="f5">Venue</label>
+                        <input id="f5" name="venue" />
+                        <span class="err"></span>
+                    </div>
+                    <div>
+                        <label for="f6">Tanggal</label>
+                        <input id="f6" name="date" type="date" />
+                        <span class="err"></span>
+                    </div>
+                    <div>
+                        <label for="f7">Harga termurah (Rp)</label>
+                        <input id="f7" name="price" type="number" min="1" step="1000" />
+                        <span class="err"></span>
+                    </div>
+                    <div>
+                        <label for="f8">Latitude</label>
+                        <input id="f8" name="lat" placeholder="-6.3000" />
+                        <span class="err"></span>
+                    </div>
+                    <div>
+                        <label for="f9">Longitude</label>
+                        <input id="f9" name="lng" placeholder="106.6420" />
+                        <span class="err"></span>
+                    </div>
+                    <div class="full">
+                        <label for="f10">Lineup (pisahkan dengan koma)</label>
+                        <input
+                            id="f10"
+                            name="lineup"
+                            placeholder="Headliner, Penampil 2, Opening"
+                        />
+                        <span class="err"></span>
+                    </div>
+                    <div class="full">
+                        <label for="f11">Deskripsi</label>
+                        <textarea id="f11" name="desc" rows="4"></textarea>
+                        <span class="err"></span>
+                    </div>
+                    <div>
+                        <label for="f12">Upload poster</label>
+                        <input id="f12" name="file" type="file" accept="image/*" />
+                        <span class="err"></span>
+                    </div>
+                    <div>
+                        <label for="f13">Atau lokasi gambar</label>
+                        <input id="f13" name="imgPath" placeholder="images/poster.jpg" />
+                        <span class="err"></span>
+                    </div>
+                    <div>
+                        <label for="f14">Warna gradien 1</label>
+                        <input id="f14" name="c1" type="color" />
+                        <span class="err"></span>
+                    </div>
+                    <div>
+                        <label for="f15">Warna gradien 2</label>
+                        <input id="f15" name="c2" type="color" />
+                        <span class="err"></span>
+                    </div>
+                    <div>
+                        <label for="f16">Zona dibuat habis (opsional)</label>
+                        <select id="f16" name="sold"></select>
+                        <span class="err"></span>
+                    </div>
+                    <div class="pv" id="preview" aria-label="Pratinjau poster"></div>
+                </div>
+                <div class="bar-btn" style="margin-top: 20px">
+                    <button class="btn" type="submit">Simpan</button>
+                    <button class="btn ghost" type="button" id="cancel">Batal</button>
+                </div>
+            </form>
+        </dialog>
+        <!-- Pop up konfirmasi hapus -->
+    <dialog id="delDlg" class="confirm" aria-labelledby="delTitle">
+    <div class="confirm-icon" aria-hidden="true">!</div>
+    <h2 id="delTitle">Hapus konser ini?</h2>
+    <p class="mut" id="delText"></p>
+    <div class="bar-btn confirm-btn">
+        <button type="button" class="btn ghost" id="delCancel">Batal</button>
+        <button type="button" class="btn danger-btn" id="delOk">Ya, hapus</button>
+    </div>
+    </dialog>
+        <datalist id="genres"></datalist>
+        <!-- Footer -->
+        <footer><div class="wrap">Aurora Live · Pilih kursimu, rasakan cahayanya.</div></footer>
+        <!-- JavaScript: jQuery, data, fungsi bantu, logika halaman -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script src="js/data.js"></script>
+        <script src="js/utils.js"></script>
+        <script src="js/pages/admin.js"></script>
+        <script src="js/main.js"></script>
+    </body>
+</html>

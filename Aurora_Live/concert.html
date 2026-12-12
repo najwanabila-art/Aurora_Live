@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <!-- Font & CSS -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Sora:wght@600;800&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="css/style.css" />
+        <title>Detail Konser | Aurora Live</title>
+    </head>
+    <body data-page="concert">
+        <!-- Header & navigasi -->
+        <header class="top">
+            <div class="wrap" id="nav"></div>
+        </header>
+        <!-- Konten utama -->
+        <main class="wrap">
+            <section class="detail" id="head"></section>
+            <div class="tabs" role="tablist">
+                <button class="on" data-tab="p-seat">Denah kursi</button>
+                <button data-tab="p-sched">Jadwal acara</button>
+                <button data-tab="p-line">Lineup</button>
+                <button data-tab="p-venue">Venue dan peta</button>
+            </div>
+            <section class="panel on" id="p-seat">
+                <div class="seatwrap">
+                    <div class="map" id="map"></div>
+                    <aside class="side">
+                        <h3>Pesananmu</h3>
+                        <div id="chosen"></div>
+                        <div class="total" id="sum">Rp0</div>
+                        <button class="btn" id="go" style="width: 100%" disabled>
+                            Lanjut ke checkout
+                        </button>
+                    </aside>
+                </div>
+            </section>
+            <section class="panel" id="p-sched"><ol class="timeline" id="sched"></ol></section>
+            <section class="panel" id="p-line"><ul class="chips" id="lineup"></ul></section>
+            <section class="panel" id="p-venue"><div id="venue"></div></section>
+        </main>
+        <!-- Footer -->
+        <footer><div class="wrap">Aurora Live · Pilih kursimu, rasakan cahayanya.</div></footer>
+        <!-- JavaScript: jQuery, data, fungsi bantu, logika halaman -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script src="js/data.js"></script>
+        <script src="js/utils.js"></script>
+        <script src="js/pages/concert.js"></script>
+        <script src="js/main.js"></script>
+    </body>
+</html>

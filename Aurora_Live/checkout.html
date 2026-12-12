@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <!-- Font & CSS -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Sora:wght@600;800&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="css/style.css" />
+        <title>Checkout | Aurora Live</title>
+    </head>
+    <body data-page="checkout">
+        <!-- Header & navigasi -->
+        <header class="top">
+            <div class="wrap" id="nav"></div>
+        </header>
+        <!-- Konten utama -->
+        <main class="wrap" id="main">
+            <div class="two">
+                <form id="payform" novalidate class="side" style="position: static">
+                    <p class="mut">Selesaikan pembayaran dalam</p>
+                    <div class="timer" id="timer" role="timer">10:00</div>
+                    <label for="buyer">Nama pemegang tiket</label>
+                    <input id="buyer" name="buyer" style="width: 100%" />
+                    <span class="err"></span>
+                    <label>Metode pembayaran</label>
+                    <div class="pay">
+                        <label>
+                            <input type="radio" name="method" value="va" />
+                            Virtual Account bank
+                        </label>
+                        <label>
+                            <input type="radio" name="method" value="qris" />
+                            QRIS
+                        </label>
+                        <label>
+                            <input type="radio" name="method" value="ewallet" />
+                            Dompet digital
+                        </label>
+                    </div>
+                    <span class="err" id="perr"></span>
+                    <label style="display: flex; gap: 10px; align-items: center">
+                        <input type="checkbox" name="agree" style="width: auto" />
+                        Saya setuju dengan syarat dan ketentuan
+                    </label>
+                    <span class="err" id="aerr"></span>
+                    <br />
+                    <button class="btn" style="width: 100%">Bayar sekarang</button>
+                </form>
+                <aside class="side" id="order"></aside>
+            </div>
+        </main>
+        <!-- Footer -->
+        <footer><div class="wrap">Aurora Live · Pilih kursimu, rasakan cahayanya.</div></footer>
+        <!-- JavaScript: jQuery, data, fungsi bantu, logika halaman -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script src="js/data.js"></script>
+        <script src="js/utils.js"></script>
+        <script src="js/pages/checkout.js"></script>
+        <script src="js/main.js"></script>
+    </body>
+</html>

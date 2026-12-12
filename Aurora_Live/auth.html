@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <!-- Font & CSS -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Sora:wght@600;800&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="css/style.css" />
+        <title>Masuk | Aurora Live</title>
+    </head>
+    <body data-page="auth">
+        <!-- Header & navigasi -->
+        <header class="top">
+            <div class="wrap" id="nav"></div>
+        </header>
+        <!-- Konten utama -->
+        <main>
+            <div class="box">
+                <h1>Selamat datang</h1>
+                <p class="mut">Masuk atau daftar untuk menyimpan e-ticket.</p>
+                <div class="tabs" id="sw">
+                    <button class="on" data-f="log">Masuk</button>
+                    <button data-f="reg">Daftar</button>
+                </div>
+                <form id="log" novalidate>
+                    <label for="le">Email</label>
+                    <input id="le" name="email" type="email" autocomplete="email" />
+                    <span class="err"></span>
+                    <label for="lp">Kata sandi</label>
+                    <input id="lp" name="pass" type="password" />
+                    <span class="err"></span>
+                    <br />
+                    <button class="btn" style="width: 100%">Masuk</button>
+                </form>
+                <form id="reg" novalidate hidden style="display: none">
+                    <label for="rn">Nama lengkap</label>
+                    <input id="rn" name="name" />
+                    <span class="err"></span>
+                    <label for="re">Email</label>
+                    <input id="re" name="email" type="email" />
+                    <span class="err"></span>
+                    <label for="rh">Nomor HP</label>
+                    <input id="rh" name="phone" inputmode="numeric" placeholder="08xxxxxxxxxx" />
+                    <span class="err"></span>
+                    <label for="rp">Kata sandi</label>
+                    <input id="rp" name="pass" type="password" />
+                    <span class="err"></span>
+                    <label for="rp2">Ulangi kata sandi</label>
+                    <input id="rp2" name="pass2" type="password" />
+                    <span class="err"></span>
+                    <br />
+                    <button class="btn" style="width: 100%">Buat akun</button>
+                </form>
+            </div>
+        </main>
+        <!-- Footer -->
+        <footer><div class="wrap">Aurora Live · Pilih kursimu, rasakan cahayanya.</div></footer>
+        <!-- JavaScript: jQuery, data, fungsi bantu, logika halaman -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script src="js/data.js"></script>
+        <script src="js/utils.js"></script>
+        <script src="js/pages/auth.js"></script>
+        <script src="js/main.js"></script>
+    </body>
+</html>
